@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>N T HRUTIKKUMAR | Deep Ocean Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Lighter Deep Ocean Theme Variables */
+        --bg-deep: #132c4a; 
+        --bg-surface: #1c3d64;
+        --accent-main: #2dd4bf; /* Teal 400 */
+        --accent-alt: #0ea5e9;  /* Sky 500 */
+        --accent-glow: #a855f7; /* Purple 500 */
+        --glass-fill: rgba(22, 48, 80, 0.45);
+        --text-base: #f9fafb;
+        --text-muted: #cbd5e1;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-deep);
+        color: var(--text-base);
+        overflow-x: hidden;
+      }
+      h1, h2, h3, h4 {
+        font-family: 'Outfit', sans-serif;
+      }
+      
+      /* Ocean Shimmer Effects */
+      .shimmer-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: 
+          radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.1) 0%, transparent 40%),
+          radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 40%);
+        pointer-events: none;
+      }
+
+      .stardust {
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1.5px, transparent 0);
+        background-size: 60px 60px;
+        z-index: -1;
+        animation: ocean-drift 100s linear infinite;
+        opacity: 0.3;
+      }
+
+      @keyframes ocean-drift {
+        from { background-position: 0 0; }
+        to { background-position: 500px 1000px; }
+      }
+
+      .glass {
+        background: var(--glass-fill);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      }
+      
+      .electric-gradient {
+        background: linear-gradient(90deg, var(--accent-alt), var(--accent-main), var(--accent-alt));
+        background-size: 200% auto;
+        animation: gradient-flow 3s linear infinite;
+      }
+      
+      @keyframes gradient-flow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Underwater Light Rays */
+      .shine-overlay {
+        position: fixed;
+        top: 0;
+        left: -150%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          115deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.08) 50%,
+          transparent 70%
+        );
+        transform: skewX(-25deg);
+        animation: shine-sweep 15s ease-in-out infinite;
+        z-index: 100;
+        pointer-events: none;
+      }
+
+      @keyframes shine-sweep {
+        0% { left: -150%; opacity: 0; }
+        20% { opacity: 1; }
+        40% { left: 150%; opacity: 0; }
+        100% { left: 150%; opacity: 0; }
+      }
+
+      ::selection {
+        background: rgba(14, 165, 233, 0.3);
+        color: #fff;
+      }
+      
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: var(--bg-deep); }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #475569; }
+      
+      /* Global Section BG Utilities */
+      .bg-ocean-base { background-color: var(--bg-deep); }
+      .bg-ocean-surface { background-color: var(--bg-surface); }
+      .bg-ocean-panel { background-color: rgba(22, 48, 80, 0.6); }
+    </style>
+    <script>
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'ocean-deep': 'var(--bg-deep)',
+              'ocean-surface': 'var(--bg-surface)',
+              'accent-main': 'var(--accent-main)',
+              'accent-alt': 'var(--accent-alt)',
+              'accent-glow': 'var(--accent-glow)',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="shine-overlay"></div>
+    <div class="shimmer-bg"></div>
+    <div class="stardust"></div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
