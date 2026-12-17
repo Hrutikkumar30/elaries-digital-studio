@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean-bg: #132C4A;
+  --color-ocean-secondary: #163254;
+  --color-ocean-surface: #1C3D64;
+  --color-ocean-elevated: #234B7A;
+  --color-accent-cyan: #2DD4BF;
+  --color-accent-teal: #0EA5E9;
+  --color-accent-violet: #A855F7;
+}
+
+:root {
+  /* Original Deep Ocean Theme Variables */
+  --bg-deep: #132c4a;
+  --bg-surface: #1c3d64;
+  --accent-main: #2dd4bf;
+  --accent-alt: #0ea5e9;
+  --accent-glow: #a855f7;
+  --glass-fill: rgba(22, 48, 80, 0.45);
+  --text-base: #f9fafb;
+  --text-muted: #cbd5e1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-base);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.ocean-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 40%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
